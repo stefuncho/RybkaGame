@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hej! To moja ryba! - JS</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Hej! To moja ryba!</h1>
+      <section class="panel">
+        <div id="status" class="status"></div>
+        <div id="scores" class="scores"></div>
+        <div class="controls">
+          <button id="newGameBtn" type="button">Nowa gra</button>
+        </div>
+      </section>
+      <section id="board" class="board" aria-label="Plansza gry"></section>
+      <section class="legend">
+        <p><strong>Zasady skrót:</strong> rozstaw pingwiny na polach z 1 rybą, potem poruszaj się po linii prostej. Pole, z którego schodzisz, znika.</p>
+        <p>Grasz jako <strong>Niebieski</strong> przeciwko <strong>Pomarańczowemu AI</strong>.</p>
+      </section>
+    </main>
+    <script src="./game.js"></script>
+  </body>
+</html>

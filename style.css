@@ -1,0 +1,211 @@
+:root {
+  --bg: #0f172a;
+  --surface: #111827;
+  --surface-alt: #1f2937;
+  --text: #e5e7eb;
+  --accent: #22d3ee;
+  --human: #3b82f6;
+  --ai: #f97316;
+  --tile: #0ea5e9;
+  --tile-selected: #f59e0b;
+  --tile-move: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 60%);
+  color: var(--text);
+}
+
+.app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.panel {
+  display: grid;
+  gap: 0.5rem;
+  background: rgba(17, 24, 39, 0.85);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.status {
+  font-weight: 700;
+}
+
+.scores {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.board {
+  display: grid;
+  gap: 0.35rem;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+}
+
+.board-row {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.board-row.odd {
+  margin-left: 1.6rem;
+}
+
+.tile {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #38bdf8 0%, var(--tile) 100%);
+  border: 1px solid #0284c7;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tile.sunk {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.tile.selected {
+  outline: 3px solid var(--tile-selected);
+}
+
+.tile.possible-move {
+  outline: 3px solid var(--tile-move);
+}
+
+.fish-wrap {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 34px;
+}
+
+.fish-icon {
+  width: 14px;
+  height: 14px;
+  filter: drop-shadow(0 1px 1px rgba(2, 6, 23, 0.35));
+  pointer-events: none;
+  animation: fish-bob 2.1s ease-in-out infinite;
+}
+
+.fish-icon:nth-child(2n) {
+  animation-delay: 0.35s;
+}
+
+.fish-icon:nth-child(3n) {
+  animation-delay: 0.7s;
+}
+
+.penguin {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  transition: transform 180ms ease;
+}
+
+.tile:hover .penguin {
+  transform: translateY(-2px);
+}
+
+.tile.landing-stomp .penguin {
+  animation: penguin-stomp 240ms ease-out;
+}
+
+.tile.landing-stomp {
+  animation: tile-stomp 240ms ease-out;
+}
+
+.penguin.moving {
+  right: auto;
+  bottom: auto;
+  z-index: 40;
+  width: 30px;
+  height: 30px;
+  transition: transform 320ms ease-in-out;
+}
+
+.fish-fly {
+  position: absolute;
+  z-index: 35;
+  transition:
+    transform 300ms ease-in,
+    opacity 300ms ease-in;
+}
+
+@keyframes fish-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-1.5px) rotate(-4deg);
+  }
+}
+
+@keyframes penguin-stomp {
+  0% {
+    transform: translateY(-2px) scale(0.98);
+  }
+  45% {
+    transform: translateY(5px) scale(1.08, 0.92);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tile-stomp {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  45% {
+    transform: scale(0.96);
+    filter: brightness(1.12);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.legend {
+  margin-top: 1rem;
+  color: #cbd5e1;
+}
